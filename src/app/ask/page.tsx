@@ -25,7 +25,7 @@ export default function AskPage() {
         <div className="max-w-[900px]">
           <AskChat email={site.email} />
           <p className="mt-3 font-mono text-[11px] leading-relaxed text-muted">
-            Runs on Llama 3.3 70B via Groq. Answers can be wrong; anything important, confirm with me directly. Questions are not stored.
+            Runs on GPT-OSS 120B via Groq. Answers can be wrong; anything important, confirm with me directly. Questions are not stored.
           </p>
         </div>
       </Section>

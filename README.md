@@ -24,7 +24,7 @@ A post is live when `draft: false` and its `date` is on or before the build date
 | Variable | Purpose |
 | --- | --- |
 | `GROQ_API_KEY` | Enables the "Ask my AI" chat. Without it, the chat shows a fallback message. |
-| `GROQ_MODEL` | Optional model override (default `llama-3.3-70b-versatile`). |
+| `GROQ_MODEL` | Optional model override (default `openai/gpt-oss-120b`). |
 | `NEXT_PUBLIC_CF_BEACON_TOKEN` | Cloudflare Web Analytics token. Analytics are off when unset. |
 
 ## License
