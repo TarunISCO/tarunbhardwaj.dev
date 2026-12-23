@@ -14,7 +14,7 @@ export const site = {
   status: "Open to Applied AI / FDE roles & select engagements",
   email: "tarunisco@gmail.com",
   // Set to the Cal.com link once the account is created. Falls back to email.
-  bookingUrl: null as string | null,
+  bookingUrl: "https://cal.com/tarun.bhardwaj/architecture-review" as string | null,
   social: {
     linkedin: "https://www.linkedin.com/in/tarunisco",
     github: "https://github.com/TarunISCO",
