@@ -28,3 +28,7 @@ A post is live when `draft: false` and its `date` is on or before the build date
 | `NEXT_PUBLIC_CF_BEACON_TOKEN` | Cloudflare Web Analytics token. Analytics are off when unset. |
 
 GitHub repository secret `NETLIFY_BUILD_HOOK` holds the build hook URL used by the daily rebuild.
+
+## License
+
+The code is MIT-licensed. The content (`src/content/`, `public/`) is © Tarun Bhardwaj, all rights reserved. See [LICENSE](./LICENSE).

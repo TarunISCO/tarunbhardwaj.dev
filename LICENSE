@@ -1,3 +1,11 @@
+Scope: the MIT License below covers the source code only. It does NOT cover
+the content: the writing, case studies and site copy in src/content/, and the
+images in public/. That content is Copyright (c) 2026 Tarun Bhardwaj, all
+rights reserved. Fonts in assets/fonts/ are under their own SIL Open Font
+License (see the OFL-*.txt files there).
+
+---
+
 MIT License
 
 Copyright (c) 2026 Tarun Bhardwaj
