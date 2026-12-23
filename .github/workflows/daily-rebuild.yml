@@ -1,0 +1,21 @@
+# Rebuilds the site daily so posts dated today go live (see isLive in src/content/posts.ts).
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: "35 0 * * *" # 06:05 IST
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify build hook
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "NETLIFY_BUILD_HOOK secret not set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"

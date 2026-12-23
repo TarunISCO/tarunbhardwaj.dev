@@ -1,0 +1,51 @@
+"Ask your data in plain English" is one of the most requested GenAI capabilities in the enterprise, and one of the easiest to demo. Point a capable model at a few clean tables and it will write impressive SQL.
+
+Then you connect it to real enterprise data and things start to break. Having built Text-to-SQL into production systems for commercial teams, here's where I've seen it get hard, and what I do about it.
+
+## The schema isn't the data model
+
+Enterprise schemas are full of history: cryptic column names, tables that look the same but mean different things, and fields that only make sense if you know which source system wins.
+
+A model reading table names alone will confidently join the wrong things. What it needs is the *business* data model: what an "active system" is, which revenue field finance trusts, and how an account relates to a site.
+
+**What I do:** treat business definitions as a retrieval problem. Schema descriptions, metric definitions and known join paths go into a retrieval layer, and the agent pulls in the relevant context for each question rather than relying on what it can infer.
+
+## Questions are ambiguous by default
+
+"Which accounts are due for an upgrade?" sounds precise. It isn't. Due according to which lifecycle rule? Which product lines? Which region does the user care about?
+
+A human analyst would ask a clarifying question. A naive system guesses, and a wrong guess presented as a confident table is worse than no answer.
+
+**What I do:** design the agent to recognise when a question is underspecified and either ask, or state its assumptions explicitly next to the result.
+
+## Valid SQL isn't a correct answer
+
+The query runs. The numbers look plausible. They're still wrong because a filter was missed or a join double-counted.
+
+This is why I don't think of Text-to-SQL as one agent. In our multi-agent engine, generation and validation were separate responsibilities. A validation layer checked results against business rules (eligibility, upgrade paths, compliance) before anything was shown as actionable.
+
+**What I do:** separate "write the query" from "check the answer," and make the checks visible to the user.
+
+## The answer isn't the end of the workflow
+
+Sales users don't want a table. They want to act on it. If the result has to be copied into another system, most of the value leaks away.
+
+**What I do:** design the action path alongside the query path. In our case, validated opportunities could be published straight into CRM with stakeholder notifications, which closed the loop from question to action.
+
+## Feedback is your evaluation set
+
+Every question users ask, every result they accept or reject, and every query they save is evaluation data you can't buy.
+
+**What I do:** capture interactions, feedback and saved queries from day one, and use them to improve retrieval context and to build regression tests for the next change.
+
+## The short version
+
+Enterprise Text-to-SQL works when you stop treating it as a model problem and start treating it as a system:
+
+1. Retrieval over business definitions, not just schemas
+2. Explicit handling of ambiguity
+3. Separate validation with visible checks
+4. A direct path from answer to action
+5. Feedback captured as evaluation data
+
+The SQL is the easy part.

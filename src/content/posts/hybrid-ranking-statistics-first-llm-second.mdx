@@ -1,0 +1,49 @@
+When a large enterprise generates huge volumes of customer lifecycle recommendations every year, the problem stops being "find opportunities" and becomes "which ones should a sales rep work on first?"
+
+Without a standard way to prioritise, every rep decides differently. High-value opportunities get missed, and effort goes wherever the loudest signal is. That was the problem behind a GenAI Opportunity Prioritization Engine I designed as a proof of concept.
+
+The tempting answer today is to hand the whole list to an LLM and ask it to rank. I didn't, and here's why.
+
+## Why not just ask the LLM?
+
+LLMs are good at reasoning over context and explaining trade-offs. They are not a good fit as the primary scoring function over a very large set of records:
+
+- **Consistency:** the same opportunity should get the same score tomorrow.
+- **Auditability:** sales leadership needs to know why something ranks first.
+- **Cost and scale:** scoring every record through a model is expensive and slow.
+- **Tunability:** business owners want to adjust weights without rewriting prompts.
+
+## Statistics first
+
+The first stage is deterministic and configurable. Each opportunity is scored across dimensions the business already understands:
+
+- **Asset lifecycle:** where the installed equipment is in its life
+- **Whitespace:** what the customer doesn't have yet
+- **Relationship strength:** the history and depth of engagement
+- **Market context:** regional and segment signals
+
+Weights are configuration, not code. This stage does the heavy lifting: it's fast, repeatable and explainable by construction.
+
+## LLM second
+
+The second stage works on the shortlist. The LLM re-ranks using context that is hard to encode as a feature, and, more importantly, writes a personalised explanation for the rep: why this account, why now, and what to lead with.
+
+That explanation is what changes behaviour. A score tells a rep where to look. A reason tells them what to say.
+
+## Designing for messy data
+
+Enterprise data is never complete. Some accounts lack relationship history; some assets lack lifecycle dates. Instead of dropping those records, the engine uses fallback scoring and proxy-based reasoning, and it says so in the explanation.
+
+Being explicit about what the system *doesn't* know is part of being trustworthy.
+
+## Modular by design
+
+Ranking, explanation and comparison are separate services. That makes it possible to:
+
+- Evaluate the statistical ranker and the LLM layer independently
+- Swap models without touching scoring logic
+- Reuse the explanation service in other workflows
+
+## The principle
+
+Use deterministic methods for what must be consistent, auditable and cheap. Use LLMs for what needs judgement and language. Most enterprise ranking problems need both, in that order.

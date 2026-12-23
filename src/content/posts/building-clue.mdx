@@ -1,0 +1,53 @@
+Before GenAI was on every roadmap, I spent two years on a problem that taught me most of what I now believe about enterprise AI: how do you turn data that already exists into revenue that nobody is chasing?
+
+The result was CLUE, the Customer Loyalty Upgrade Engine, built for a global healthcare technology leader. It analysed **480K+ installed systems**, identified **410K+ qualified opportunities** and surfaced **€10.2B in total addressable revenue**.
+
+Here's how it came together and what I'd tell anyone building something similar.
+
+## The problem: the data existed, the opportunities didn't
+
+The company had rich data on its installed base: equipment, contracts, software licences, service cases and customer satisfaction. It just lived in separate systems that didn't talk to each other.
+
+Sales teams were naturally focused on new deals. Meanwhile, upgrades, renewals, replacements and training opportunities sat in plain sight across those systems, invisible because no one could see them together.
+
+## Step 1: one view of the customer
+
+We built a 360° customer intelligence layer that unified install-base, contracts, licensing, service cases and NPS data.
+
+The hard part wasn't moving data; it was deciding what was true. When two systems disagree about an attribute, which one wins? We built a feature aggregation framework with explicit order-of-precedence rules, so conflicts were resolved consistently and documented.
+
+## Step 2: a lakehouse that could be governed
+
+We used a medallion architecture on Azure Data Lake with Delta Lake:
+
+- **Bronze** for raw ingested data
+- **Silver** for cleaned and conformed data, with precedence rules applied
+- **Gold** for the business-ready customer model
+
+With Unity Catalog on top, every recommendation could be traced back to its sources. That traceability became essential as more markets adopted the system.
+
+## Step 3: rules the business could own
+
+The recommendation engine evaluates each customer against configurable eligibility rules for upgrades, replacements, training and renewals.
+
+"Configurable" was the key decision. Business owners could adjust rules as products and priorities changed, without waiting for an engineering release.
+
+## Step 4: ship inside Salesforce
+
+We could have built a standalone dashboard. We didn't. Recommendations were pushed into Salesforce via REST APIs, and CRM Analytics dashboards were embedded where sales teams already worked, covering lead discovery, funnel monitoring and win/loss analysis.
+
+This was the single biggest driver of adoption.
+
+## What I learned
+
+**Data quality is product quality.** Recommendation accuracy depended directly on consistent master data. No model could fix that downstream.
+
+**Governance enables scale.** Documentation, ownership and rule traceability felt like overhead early on, and became critical as the system expanded across markets.
+
+**Adoption beats technical perfection.** Embedding in Salesforce mattered more than any algorithmic improvement.
+
+**Feedback loops compound.** Win/loss outcomes flowed back to sharpen recommendations over time.
+
+## Why this matters for GenAI
+
+Everything I build with agents today rests on these lessons. An agent is only as good as the data it can trust, the rules it can explain and the workflow it lands in. CLUE taught me to build that foundation first.

@@ -1,0 +1,46 @@
+Business users rarely reject AI because it's not clever enough. They reject it because they can't tell when it's wrong.
+
+In every enterprise GenAI platform I've worked on, the systems that got adopted weren't the most sophisticated. They were the ones users could *check*. Evaluation is how you earn that trust, and I've learned to start with it, before building agents.
+
+## What "evals before agents" means
+
+Before writing the first prompt, I want three things agreed with the business:
+
+1. **A set of real questions.** Not the ones I'd like the system to answer, but the ones users actually ask, including the awkward ones.
+2. **A definition of correct.** For a number, the expected value and tolerance. For a recommendation, the eligibility rules it must satisfy. For a summary, the facts it must and must not contain.
+3. **A way to score it repeatedly.** So every change to a prompt, model or retrieval step can be measured instead of judged by feel.
+
+That's the evaluation set. It becomes the most valuable artefact in the project.
+
+## Three layers of evaluation
+
+**Component evals** test each part on its own: did retrieval find the right document, did the SQL return the right rows, did the validator catch the bad case? When something breaks, they tell you where.
+
+**End-to-end evals** test whether the whole system produces a correct, useful outcome for a real question. This is what the business cares about.
+
+**Production signals** close the loop: user feedback, accepted versus rejected outputs and saved queries. Today's feedback becomes tomorrow's regression test.
+
+## Making trust visible
+
+Evaluation isn't only an engineering practice. The best systems surface it to users:
+
+- **Citations** so every claim from documents links to its source
+- **Shown assumptions** when a question was ambiguous
+- **Validation results** explaining why a recommendation qualifies
+- **Confidence and escalation** so the system says when to involve a human
+
+In my experience, transparency, citations and traceability drive adoption more than any accuracy improvement users can't see.
+
+## Guardrails are evals that run live
+
+Permissions, approval gates and policy checks are evaluations that run at runtime instead of in CI. An agent that proposes a CRM update should have that proposal checked against business rules, and approved by a human when the action is irreversible.
+
+## Where to start
+
+If you're building your first agent system, start small:
+
+1. Collect 30 to 50 real questions from the people who will use it
+2. Write down what a correct answer looks like for each
+3. Score your first prototype against them, and keep scoring
+
+It's the least exciting part of the project, and the part that decides whether anyone uses it.

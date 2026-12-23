@@ -1,0 +1,53 @@
+Every enterprise I've worked with has a folder of agent demos that impressed a steering committee and then quietly stopped. The model was good enough. The demo answered the question. And yet nothing reached the people who were supposed to use it.
+
+After architecting several enterprise GenAI platforms, I've come to believe the gap between demo and production is almost never the model. It's everything around it. Here are the five things I now design for from day one.
+
+## 1. Start from the process, not the prompt
+
+Most POCs start with a capability: "let's put a chatbot on our data." Production systems start with a workflow: who does what today, which decisions they make, and where the time goes.
+
+When I decompose a business process first, the agent design falls out naturally. A planner maps to the person who breaks work down. A data agent maps to the analyst who pulls numbers. A validator maps to the reviewer who checks them. Each agent gets one job and a clear contract, which makes it testable.
+
+If you can't draw the process on a whiteboard, you're not ready to build the agent.
+
+## 2. Validation is a product feature
+
+In our Agentic Text-to-SQL engine, the most important component wasn't the one that generated SQL. It was the validation layer that checked eligibility, upgrade paths and business rules before a user could act on a recommendation.
+
+Business users don't need the system to be perfect. They need to know when to trust it. Showing *why* something passed validation is what turns a clever answer into a decision someone is willing to own.
+
+## 3. Design the last mile first
+
+A surprising number of agent pilots end with an answer in a chat window. Then a human copies it into the system where work actually happens.
+
+The highest-adoption systems I've built put their output where people already work:
+
+- Validated opportunities published to CRM in one click
+- Recommendations embedded directly inside Salesforce
+- Planning decks generated automatically instead of built by hand
+
+If the output doesn't land in the CRM, the ticket or the deck, adoption will depend on enthusiasm. Enthusiasm doesn't last.
+
+## 4. Permissions and audit are architecture
+
+The moment an agent can write anything, whether a CRM record, an email or a status change, security and compliance teams get involved. If permissions weren't designed in, that's where the project stalls.
+
+I treat these as first-class components:
+
+- Role-based access to tools, not just to the UI
+- Human approval gates before irreversible actions
+- An audit trail of what the agent saw, decided and did
+
+These are much cheaper to design in than to retrofit, and they're usually the difference between a pilot and a rollout.
+
+## 5. Evals before features
+
+Every demo is evaluated on the questions the builder chose. Production gets evaluated on the questions users actually ask.
+
+Before adding features, I build an evaluation set from real questions, agree on what "correct" means with the business, and track it as the system changes. It's the only honest way to know whether a change made things better.
+
+## The pattern
+
+None of this is glamorous. Process mapping, validation, integration, permissions and evaluation won't make a demo more impressive. But they decide whether the system is still running six months later.
+
+The model gets you the demo. The architecture gets you to production.
