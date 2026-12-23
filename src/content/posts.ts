@@ -16,7 +16,7 @@ export const posts: Post[] = [
     summary:
       "The demo works. The pilot stalls. Here is what separates agent systems that reach production from the ones that stay in a slide deck.",
     tags: ["Agents", "Architecture", "Production"],
-    date: null,
+    date: "2026-12-09",
     draft: false,
     readingMinutes: 7,
   },
@@ -26,7 +26,7 @@ export const posts: Post[] = [
     summary:
       "Generating SQL is the easy part. Business definitions, ambiguous questions and validation are where enterprise Text-to-SQL succeeds or fails.",
     tags: ["Text-to-SQL", "Agents", "Data"],
-    date: null,
+    date: "2026-12-16",
     draft: false,
     readingMinutes: 7,
   },
@@ -46,7 +46,7 @@ export const posts: Post[] = [
     summary:
       "How a lakehouse, a configurable rules engine and a decision to ship inside Salesforce turned fragmented data into 410K+ qualified opportunities.",
     tags: ["Data Engineering", "Recommendation", "Case Study"],
-    date: null,
+    date: "2026-12-23",
     draft: false,
     readingMinutes: 8,
   },
