@@ -17,7 +17,7 @@ npm run lint
 - Site copy, case studies, services, flagship: `src/content/site.ts`
 - Posts: metadata in `src/content/posts.ts`, bodies in `src/content/posts/*.mdx`
 
-A post is live when `draft: false` and its `date` is on or before the build date. The `Daily rebuild` GitHub Action triggers a Netlify build every morning so scheduled posts publish on their date.
+A post is live when `draft: false` and its `date` is on or before the build date. To publish a scheduled post, push a commit on (or after) its date. Each production deploy costs Netlify credits, so batch changes and preview them on the `dev` branch first (branch deploys are free).
 
 ## Environment variables (Netlify)
 
@@ -26,8 +26,6 @@ A post is live when `draft: false` and its `date` is on or before the build date
 | `GROQ_API_KEY` | Enables the "Ask my AI" chat. Without it, the chat shows a fallback message. |
 | `GROQ_MODEL` | Optional model override (default `llama-3.3-70b-versatile`). |
 | `NEXT_PUBLIC_CF_BEACON_TOKEN` | Cloudflare Web Analytics token. Analytics are off when unset. |
-
-GitHub repository secret `NETLIFY_BUILD_HOOK` holds the build hook URL used by the daily rebuild.
 
 ## License
 
