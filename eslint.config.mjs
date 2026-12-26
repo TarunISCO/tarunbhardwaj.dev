@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Plain browser scripts for the résumé templates (globals shared across <script> tags).
+    "resume/*.js",
+    "design-concepts/**",
   ]),
 ]);
 

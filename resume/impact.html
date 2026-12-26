@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="common.css" />
+<style>
+  :root { --accent: #2f5bff; --hot: #d93f00; --ink: #0f1218; --muted: #5d636f; --line: #e3e4e0; }
+  .sheet { color: var(--ink); padding: 13mm 15mm 12mm; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+  h1 { font-size: 22pt; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .role { margin-top: 1.6mm; font-size: 10.5pt; font-weight: 500; color: var(--accent); }
+  .contact { font-size: 8.4pt; color: var(--muted); text-align: right; line-height: 1.5; }
+  .contact > * + *::before { content: " · "; }
+  .pitch { margin-top: 4mm; font: italic 14pt/1.25 "Instrument Serif", Georgia, serif; }
+  .strip { margin-top: 4mm; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--ink); color: #fff; border-radius: 2.5mm; }
+  .strip div { padding: 3.2mm 4mm; }
+  .strip div + div { border-left: 1px solid #2a2f3a; }
+  .strip b { display: block; font-size: 17pt; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+  .strip div:first-child b { color: #ff7a3d; }
+  .strip span { font: 7.2pt "Geist Mono", monospace; color: #b8bcc6; text-transform: uppercase; letter-spacing: .05em; }
+  h2 { margin: 4.6mm 0 1.8mm; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; display: flex; align-items: center; gap: 3mm; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .hl li { position: relative; padding-left: 6mm; }
+  .hl li + li { margin-top: 1mm; }
+  .hl li::before { content: counter(n, decimal-leading-zero); counter-increment: n; position: absolute; left: 0; font: 500 7.6pt/1.9 "Geist Mono", monospace; color: var(--hot); }
+  .hl { counter-reset: n; }
+  .item + .item { margin-top: 3mm; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .head b { font-weight: 600; font-size: 10pt; }
+  .head b span { font-weight: 400; color: var(--muted); }
+  .when { font: 8pt "Geist Mono", monospace; color: var(--muted); white-space: nowrap; }
+  .exp ul { margin-top: 1mm; }
+  .exp li { position: relative; padding-left: 3.4mm; }
+  .exp li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .exp li + li { margin-top: .5mm; }
+  strong { font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 7mm; }
+  .skills div + div { margin-top: .8mm; }
+  .skills b { font-weight: 600; }
+  .muted { color: var(--muted); }
+  .proj { border-left: 2px solid var(--accent); padding-left: 3.4mm; }
+  .proj + .proj { margin-top: 3mm; }
+  .proj .impact { color: var(--hot); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="sheet" id="cv"></main>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+mount(`
+  <header>
+    <div>
+      <h1>${esc(D.name)}</h1>
+      <div class="role">${esc(D.title)} · ${esc(D.subtitle.split(" · ").slice(1).join(" · "))}</div>
+    </div>
+    <div class="contact"><div>${esc(D.location)}</div>${D.contact.map((c) => link(c)).join("")}</div>
+  </header>
+  <p class="pitch">${esc(D.positioning)}</p>
+
+  <div class="strip keep">${D.metrics.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>
+
+  <h2>Selected impact</h2>
+  <ol class="hl">${D.highlights.map((h) => `<li>${md(h)}</li>`).join("")}</ol>
+
+  <h2>Experience</h2>
+  <div class="exp">
+  ${only(D.experience).map((r) => `
+    <div class="item">
+      <div class="head"><b>${esc(r.title)} <span>· ${esc(r.company)}</span></b><span class="when">${esc(r.period)}</span></div>
+      <ul>${bullets(r)}</ul>
+    </div>`).join("")}
+  </div>
+
+  ${FULL ? `<h2>Case studies</h2>
+  ${only(D.projects).map((p) => `
+    <div class="proj item">
+      <div class="head"><b>${esc(p.name)}</b><span class="when">${esc(p.role)}</span></div>
+      <p>${esc(p.problem)} ${esc(p.approach)}</p>
+      <p class="impact">→ ${esc(p.impact)}</p>
+    </div>`).join("")}` : ""}
+
+  <div class="grid">
+    <div><h2>Skills</h2><div class="skills">${D.skills.map((s) => `<div><b>${esc(s.group)}</b> <span class="muted">${esc(s.items.join(", "))}</span></div>`).join("")}</div></div>
+    <div>
+      <h2>Education</h2>${D.education.map((e) => `<div><b>${esc(e.degree)}</b><div class="muted">${esc(e.school)} · ${esc(e.period)}</div></div>`).join("")}
+      <h2>Recognition</h2>${only(D.awards).map((a) => `<div><b>${esc(a.name)}</b> <span class="muted">${esc(a.date)}</span></div>`).join("")}
+    </div>
+  </div>
+`, { name: "Impact · Recruiters & ATS" });
+</script>
+</body>
+</html>

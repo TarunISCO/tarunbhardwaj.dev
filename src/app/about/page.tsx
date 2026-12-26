@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageHeader, Section } from "@/components/page-header";
+import { showResume } from "@/content/resume";
 import { about, awards, experience, site, skills, testimonials } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -50,6 +52,9 @@ export default function AboutPage() {
               <a href={site.social.github} className="pill !text-ink hover:border-accent" target="_blank" rel="noreferrer">GitHub ↗</a>
               <a href={site.social.x} className="pill !text-ink hover:border-accent" target="_blank" rel="noreferrer">X ↗</a>
               <a href={`mailto:${site.email}`} className="pill !text-ink hover:border-accent">Email</a>
+              {showResume && (
+                <Link href="/resume" className="pill !text-ink hover:border-accent">Résumé (PDF) ↓</Link>
+              )}
             </div>
           </div>
           <div className="max-w-[720px]">

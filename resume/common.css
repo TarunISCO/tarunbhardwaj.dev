@@ -1,0 +1,63 @@
+@page { size: A4; margin: 12mm 0 12mm; }
+@page :first { margin-top: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  background: #e9e9e4;
+  color: #111;
+  font-family: "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.sheet {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 72px auto 48px;
+  padding: 13mm 15mm 12mm;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.08);
+  font-size: 9.4pt;
+  line-height: 1.4;
+}
+.item, .proj, .keep { break-inside: avoid; }
+h2, h3 { break-after: avoid; }
+
+.pagebreak {
+  position: absolute; left: 0; right: 0; height: 0;
+  border-top: 1px dashed #ff4d00;
+  pointer-events: none;
+}
+.pagebreak::after {
+  content: attr(data-label);
+  position: absolute; right: -2px; top: -9px; transform: translateX(100%);
+  font: 10px "Geist Mono", monospace; color: #ff4d00; padding-left: 6px;
+}
+
+.toolbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 20px;
+  background: rgba(15,18,24,.94); color: #ecebe6;
+  font: 13px "Geist", system-ui, sans-serif;
+}
+.toolbar a, .toolbar button {
+  color: inherit; background: none; border: 1px solid #3a3f4a; border-radius: 999px;
+  padding: 5px 12px; font: inherit; cursor: pointer;
+}
+.toolbar a.on { background: #ecebe6; color: #0f1218; border-color: #ecebe6; }
+.toolbar .name { font-weight: 600; margin-right: auto; }
+.toolbar .fit { font-family: "Geist Mono", monospace; font-size: 12px; }
+.toolbar .fit.bad { color: #ff7a3d; }
+.toolbar .fit.ok { color: #33d69a; }
+.embed { background: #fff; }
+.embed .sheet { margin: 0; box-shadow: none; }
+
+@media print {
+  body { background: #fff; }
+  .toolbar, .pagebreak { display: none !important; }
+  .sheet { margin: 0; box-shadow: none; min-height: 0; padding-bottom: 0 !important; }
+}

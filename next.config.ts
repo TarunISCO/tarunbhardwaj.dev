@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     BUILD_DATE: new Date().toISOString().slice(0, 10),
     // Netlify sets URL to the site's primary address (netlify.app now, custom domain later).
     SITE_URL: process.env.URL ?? "https://tarunbhardwaj.dev",
+    // "1" publishes /resume and its PDFs (set per Netlify context in netlify.toml).
+    RESUME_PUBLIC: process.env.RESUME_PUBLIC ?? "",
   },
   turbopack: {
     rules: {

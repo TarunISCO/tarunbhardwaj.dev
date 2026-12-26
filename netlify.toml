@@ -5,3 +5,7 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+
+# Résumé page + PDFs: preview on the dev branch only until the real content is in.
+[context.dev.environment]
+  RESUME_PUBLIC = "1"

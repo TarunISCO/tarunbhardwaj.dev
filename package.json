@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "predev": "node scripts/build-knowledge.mjs",
-    "prebuild": "node scripts/build-knowledge.mjs",
+    "predev": "node scripts/build-knowledge.mjs && node scripts/sync-resume.mjs",
+    "prebuild": "node scripts/build-knowledge.mjs && node scripts/sync-resume.mjs",
+    "resume": "node scripts/build-resume.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

@@ -6,6 +6,7 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { visiblePosts } from "@/content/posts";
+import { showResume } from "@/content/resume";
 import { bookingHref, caseStudies, nav, site } from "@/content/site";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ const paletteItems: PaletteItem[] = [
   { group: "Pages", label: "Home", href: "/" },
   ...nav.map((n) => ({ group: "Pages", label: n.label, href: n.href })),
   { group: "Pages", label: "Ask my AI", hint: "RAG chatbot", href: "/ask" },
+  ...(showResume ? [{ group: "Pages", label: "Résumé", hint: "PDF downloads", href: "/resume" }] : []),
   ...caseStudies.map((c) => ({ group: "Case studies", label: c.title, hint: c.outcome, href: `/work/${c.slug}` })),
   ...visiblePosts().map((p) => ({ group: "Writing", label: p.title, href: `/writing/${p.slug}` })),
   { group: "Actions", label: "Book an architecture call", href: bookingHref },

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AgentConsole } from "@/components/agent-console";
 import { publishedPosts } from "@/content/posts";
+import { showResume } from "@/content/resume";
 import { bookingHref, caseStudies, headlineMetrics, inProduction, services, site, testimonials } from "@/content/site";
 import { formatDate } from "@/lib/format";
 
@@ -44,6 +45,11 @@ export default function Home() {
               <Link className="btn" href="/work">
                 See the systems
               </Link>
+              {showResume && (
+                <Link className="btn" href="/resume">
+                  Résumé ↓
+                </Link>
+              )}
             </div>
             <div className="mt-11 flex flex-wrap gap-x-[18px] gap-y-2 font-mono text-[11px] text-muted">
               <b className="font-medium text-ink">IN PRODUCTION</b>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
+import { showResume } from "@/content/resume";
 import { PaletteButton } from "./command-palette";
 import { ThemeToggle } from "./theme";
 
@@ -17,6 +18,11 @@ export function SiteHeader() {
               {n.label}
             </Link>
           ))}
+          {showResume && (
+            <Link href="/resume" className="hidden rounded-lg px-3 py-2 text-muted hover:bg-panel hover:text-ink md:block">
+              Résumé
+            </Link>
+          )}
           <Link href="/ask" className="hidden rounded-lg px-3 py-2 text-muted hover:bg-panel hover:text-ink sm:block">
             Ask my AI
           </Link>

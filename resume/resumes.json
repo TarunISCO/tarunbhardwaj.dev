@@ -1,0 +1,32 @@
+[
+  {
+    "template": "impact",
+    "audience": "Recruiters & ATS",
+    "style": "Impact-first",
+    "blurb": "Single column, results up front. Parses cleanly in applicant tracking systems.",
+    "versions": [
+      { "label": "1-page résumé", "file": "Tarun-Bhardwaj-Resume.pdf" },
+      { "label": "Detailed CV", "file": "Tarun-Bhardwaj-CV.pdf", "full": true }
+    ]
+  },
+  {
+    "template": "signal",
+    "audience": "Engineering teams",
+    "style": "Signal",
+    "blurb": "Engineer-to-engineer: systems, stack and pipelines, with the numbers that matter.",
+    "versions": [
+      { "label": "1-page résumé", "file": "Tarun-Bhardwaj-Resume-Engineering.pdf" },
+      { "label": "Detailed CV", "file": "Tarun-Bhardwaj-CV-Engineering.pdf", "full": true }
+    ]
+  },
+  {
+    "template": "editorial",
+    "audience": "Leadership & partners",
+    "style": "Editorial",
+    "blurb": "Positioning, outcomes and client voice, for executives, partners and hiring managers.",
+    "versions": [
+      { "label": "1-page résumé", "file": "Tarun-Bhardwaj-Resume-Leadership.pdf" },
+      { "label": "Detailed CV", "file": "Tarun-Bhardwaj-CV-Leadership.pdf", "full": true }
+    ]
+  }
+]

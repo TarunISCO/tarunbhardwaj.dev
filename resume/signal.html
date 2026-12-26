@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="common.css" />
+<style>
+  :root { --accent: #2f5bff; --ok: #0c8f5d; --hot: #d93f00; --ink: #0f1218; --muted: #5d636f; --line: #e3e4e0; }
+  .sheet { color: var(--ink); padding: 11mm 15mm 12mm; }
+  .m { font-family: "Geist Mono", monospace; }
+  .prompt { font: 7.8pt "Geist Mono", monospace; color: var(--muted); }
+  .prompt b { color: var(--accent); font-weight: 500; }
+  h1 { margin-top: 1.4mm; font-size: 24pt; font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+  .role { margin-top: 1.4mm; font-size: 10.5pt; font-weight: 500; }
+  .status { margin-top: 2mm; display: inline-flex; align-items: center; gap: 1.8mm; font: 7.8pt "Geist Mono", monospace; border: 1px solid var(--line); border-radius: 999px; padding: .6mm 2.6mm; }
+  .status::before { content: ""; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 .8mm rgba(12,143,93,.15); }
+  .kv { margin-top: 2.2mm; display: grid; grid-template-columns: 16mm 1fr 16mm 1fr; gap: .4mm 2mm; font: 8pt "Geist Mono", monospace; }
+  .kv span { color: var(--muted); }
+  h2 { margin: 3.6mm 0 1.6mm; font: 600 9pt "Geist Mono", monospace; color: var(--accent); }
+  h2::before { content: "## "; color: #b6c3ff; }
+  .readme { border-left: 2px solid var(--ink); padding-left: 3.4mm; }
+  .item { display: grid; grid-template-columns: 27mm 1fr; gap: 3mm; }
+  .item + .item { margin-top: 2.2mm; }
+  .when { font: 7.4pt/1.8 "Geist Mono", monospace; color: var(--muted); white-space: nowrap; }
+  .when.now { color: var(--hot); }
+  .head b { font-weight: 600; }
+  .head span { font: 8pt "Geist Mono", monospace; color: var(--accent); }
+  ul { margin-top: .6mm; }
+  li { position: relative; padding-left: 3.2mm; }
+  li::before { content: ">"; position: absolute; left: 0; font: 600 8pt/1.6 "Geist Mono", monospace; color: var(--accent); }
+  li + li { margin-top: .4mm; }
+  strong { font-weight: 600; }
+  .deps { font: 7.4pt "Geist Mono", monospace; color: var(--muted); margin-top: .8mm; }
+  .skills div { display: grid; grid-template-columns: 34mm 1fr; padding: .7mm 0; border-top: 1px dashed var(--line); }
+  .skills div:first-child { border-top: 0; }
+  .skills b { font: 500 8pt "Geist Mono", monospace; }
+  .skills b::after { content: ":"; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .muted { color: var(--muted); }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-top: 2.6mm; }
+  .metrics div { border: 1px solid var(--line); border-radius: 1.6mm; padding: 1.6mm 2.4mm; }
+  .metrics b { display: block; font: 600 12pt "Geist Mono", monospace; letter-spacing: -.03em; }
+  .metrics span { font-size: 7.4pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="sheet" id="cv"></main>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+mount(`
+  <div class="prompt"><b>~/${esc(D.contact[2].text)}</b> $ whoami</div>
+  <h1>${esc(D.name)}</h1>
+  <div class="role">${esc(D.title)} — ${esc(D.subtitle.split(" · ").slice(1).join(", "))}</div>
+  <div class="status">${esc(D.status)}</div>
+  <div class="kv">
+    <span>loc</span><div>${esc(D.location)}</div>
+    ${D.contact.map((c) => `<span>${esc(c.label.toLowerCase())}</span><div>${link(c)}</div>`).join("")}
+  </div>
+
+  <div class="metrics">${D.metrics.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>
+
+  <h2>readme</h2>
+  <p class="readme">${esc(D.summary)}</p>
+
+  <h2>experience</h2>
+  ${only(D.experience).map((r) => `
+    <div class="item">
+      <div class="when ${r.current ? "now" : ""}">${esc(r.period.replace("Present", "now"))}</div>
+      <div>
+        <div class="head"><b>${esc(r.title)}</b> <span>@${esc(r.company.toLowerCase().replace(/\s+/g, "-"))}</span></div>
+        <ul>${bullets(r)}</ul>
+        ${FULL ? `<div class="deps">stack: [${r.stack.map(esc).join(", ")}]</div>` : ""}
+      </div>
+    </div>`).join("")}
+
+  ${FULL ? `<h2>systems</h2>
+    ${only(D.projects).map((p) => `
+      <div class="item keep">
+        <div class="when">${esc(p.role.split(" · ")[0])}</div>
+        <div><div class="head"><b>${esc(p.name)}</b></div>
+        <p>${esc(p.problem)} ${esc(p.approach)}</p>
+        <p><strong>→ ${esc(p.impact)}</strong></p>
+        <div class="deps">pipeline: ${p.flow.map(esc).join(" | ")}</div></div>
+      </div>`).join("")}` : ""}
+
+  <h2>stack</h2>
+  <div class="skills">${D.skills.map((s) => `<div><b>${esc(s.group.toLowerCase())}</b><span>${esc(s.items.join(", "))}</span></div>`).join("")}</div>
+
+  <div class="cols">
+    <div><h2>education</h2>${D.education.map((e) => `<b>${esc(e.degree)}</b><div class="muted">${esc(e.school)} · ${esc(e.period)}</div>`).join("")}</div>
+    <div><h2>recognition</h2>${only(D.awards).map((a) => `<div><b>${esc(a.name)}</b> <span class="muted m">${esc(a.date)}</span></div>`).join("")}</div>
+  </div>
+`, { name: "Signal · Engineering teams" });
+</script>
+</body>
+</html>
